@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shanti Dental Clinic | Gentle & Modern Dental Care</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0d9488;
+      --primary-dark: #0f766e;
+      --primary-light: #2dd4bf;
+      --dark: #0f172a;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --white: #ffffff;
+
+      /* Light Glassmorphism Variables */
+      --glass-bg: rgba(255, 255, 255, 0.34);
+      --glass-bg-hover: rgba(255, 255, 255, 0.48);
+      --glass-border: rgba(255, 255, 255, 0.68);
+      --glass-shadow: 0 12px 35px rgba(15, 23, 42, 0.1);
+      --glass-shadow-tilt: 0 22px 45px rgba(13, 148, 136, 0.22);
+      --nav-bg: rgba(255, 255, 255, 0.42);
+      --input-bg: rgba(255, 255, 255, 0.55);
+      --input-bg-focus: rgba(255, 255, 255, 0.85);
+      --input-border: rgba(255, 255, 255, 0.85);
+      --pill-bg: rgba(255, 255, 255, 0.45);
+      --divider-color: rgba(15, 23, 42, 0.12);
+      --glare-peak: rgba(255, 255, 255, 0.55);
+      --glare-mid: rgba(255, 255, 255, 0.15);
+    }
+
+    body.dark-mode {
+      --dark: #f8fafc;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+
+      /* Dark Glassmorphism Variables */
+      --glass-bg: rgba(15, 23, 42, 0.46);
+      --glass-bg-hover: rgba(30, 41, 59, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-shadow: 0 14px 38px rgba(2, 6, 23, 0.55);
+      --glass-shadow-tilt: 0 24px 50px rgba(13, 148, 136, 0.32);
+      --nav-bg: rgba(15, 23, 42, 0.55);
+      --input-bg: rgba(15, 23, 42, 0.55);
+      --input-bg-focus: rgba(15, 23, 42, 0.82);
+      --input-border: rgba(255, 255, 255, 0.18);
+      --pill-bg: rgba(30, 41, 59, 0.55);
+      --divider-color: rgba(255, 255, 255, 0.12);
+      --glare-peak: rgba(45, 212, 191, 0.28);
+      --glare-mid: rgba(56, 189, 248, 0.10);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(20, 184, 166, 0.55) 0%, transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(56, 189, 248, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 25% 65%, rgba(45, 212, 191, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 80% 82%, rgba(14, 165, 233, 0.50) 0%, transparent 45%),
+        linear-gradient(135deg, #ccfbf1 0%, #bae6fd 50%, #99f6e4 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-top: 16px;
+      padding-bottom: 32px;
+      transition: color 0.35s ease;
+    }
+
+    body.dark-mode {
+      background:
+        radial-gradient(circle at 14% 18%, rgba(13, 148, 136, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 86% 22%, rgba(2, 132, 199, 0.32) 0%, transparent 48%),
+        radial-gradient(circle at 28% 68%, rgba(20, 184, 166, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 78% 82%, rgba(79, 70, 229, 0.26) 0%, transparent 48%),
+        linear-gradient(135deg, #040b14 0%, #091828 50%, #071b24 100%);
+      background-attachment: fixed;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Core Glassmorphism Card Style */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    /* Floating + 3D Tilt Wrapper & Cards */
+    .tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, background 0.3s ease, border-color 0.35s ease;
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+
+    .navbar.tilt-card,
+    .form-wrapper.tilt-card,
+    .review-form-card.tilt-card {
+      animation: none;
+    }
+
+    .section-title-card.tilt-card { animation-delay: -1.5s; }
+    .service-card:nth-child(2) { animation-delay: -1s; }
+    .service-card:nth-child(3) { animation-delay: -2s; }
+    .service-card:nth-child(4) { animation-delay: -3s; }
+    .service-card:nth-child(5) { animation-delay: -4s; }
+    .service-card:nth-child(6) { animation-delay: -5s; }
+    .review-card:nth-child(2) { animation-delay: -1.2s; }
+    .review-card:nth-child(3) { animation-delay: -2.4s; }
+    .hero-card.tilt-card { animation-delay: -2.5s; }
+    .contact-card.tilt-card { animation-delay: -1.8s; }
+    .footer-card.tilt-card { animation-delay: -3.6s; }
+
+    .tilt-card.is-tilting {
+      animation: none;
+      transition: transform 0.08s ease-out, box-shadow 0.2s ease, background 0.2s ease;
+      background: var(--glass-bg-hover);
+      box-shadow: var(--glass-shadow-tilt);
+    }
+
+    .tilt-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        var(--glare-peak) 0%,
+        var(--glare-mid) 35%,
+        transparent 70%
+      );
+    }
+
+    .tilt-card.is-tilting .tilt-glare {
+      opacity: 1;
+    }
+
+    .tilt-card h1,
+    .tilt-card h2,
+    .tilt-card h3,
+    .tilt-card .icon,
+    .tilt-card .emergency,
+    .tilt-card .stats,
+    .tilt-card .logo {
+      transform: translateZ(16px);
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    /* Floating Card Navbar */
+    .nav-wrapper {
+      position: sticky;
+      top: 16px;
+      z-index: 1000;
+      padding: 0 16px;
+    }
+
+    .navbar {
+      max-width: 1140px;
+      margin: 0 auto;
+      background: var(--nav-bg);
+      overflow: visible;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 75px;
+      padding: 0 20px;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--dark);
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    body.dark-mode .logo span {
+      color: var(--primary-light);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: color 0.3s, transform 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:not(.btn-nav):hover {
+      color: var(--primary);
+    }
+
+    body.dark-mode .nav-links a:not(.btn-nav):hover {
+      color: var(--primary-light);
+    }
+
+    .btn-nav {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary), #0f766e);
+      color: var(--white) !important;
+      padding: 9px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 4px 15px rgba(13, 148, 136, 0.35);
+    }
+
+    .btn-nav:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Glassmorphism Theme Toggle Button */
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--glass-border);
+      color: var(--dark);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      max-width: 100%;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+      transition: transform 0.2s ease, background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-hover);
+      box-shadow: 0 8px 22px rgba(13, 148, 136, 0.25);
+    }
+
+    .theme-toggle .toggle-track {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 36px;
+      height: 20px;
+      padding: 2px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      background: rgba(15, 23, 42, 0.16);
+      border: 1px solid var(--glass-border);
+      transition: background 0.3s ease;
+    }
+
+    body.dark-mode .theme-toggle .toggle-track {
+      background: rgba(45, 212, 191, 0.28);
+    }
+
+    .theme-toggle .toggle-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.dark-mode .theme-toggle .toggle-thumb {
+      transform: translate3d(16px, 0, 0);
+    }
+
+    .hamburger {
+      display: none;
+      font-size: 1.65rem;
+      cursor: pointer;
+      color: var(--dark);
+      background: none;
+      border: none;
+      line-height: 1;
+      padding: 2px 4px;
+      flex-shrink: 0;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 75px 0 80px;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-text-card {
+      padding: 40px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--pill-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--primary-dark);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    body.dark-mode .badge-pill {
+      color: var(--primary-light);
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25);
+    }
+
+    body.dark-mode .badge-dot {
+      background: var(--primary-light);
+      box-shadow: 0 0 8px rgba(45, 212, 191, 0.7);
+    }
+
+    .hero-text-card h1 {
+      font-size: 2.45rem;
+      color: var(--dark);
+      line-height: 1.22;
+      margin-bottom: 18px;
+    }
+
+    .hero-buttons {
+      margin-top: 28px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #0f766e);
+      color: var(--white);
+      padding: 13px 28px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.3);
+      transition: transform 0.25s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--pill-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--dark);
+      border: 1.5px solid var(--glass-border);
+      padding: 12px 26px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s, transform 0.25s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--glass-bg-hover);
+      transform: translateY(-2px);
+    }
+
+    .hero-card {
+      padding: 32px;
+    }
+
+    .hero-card h3 {
+      color: var(--dark);
+      margin-bottom: 15px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      margin-bottom: 18px;
+    }
+
+    .hero-card li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--divider-color);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .emergency {
+      background: rgba(254, 226, 226, 0.65);
+      border: 1px solid rgba(248, 113, 113, 0.6);
+      color: #991b1b;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    body.dark-mode .emergency {
+      background: rgba(127, 29, 29, 0.38);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+    }
+
+    /* Services */
+    .services {
+      padding: 80px 0;
+    }
+
+    .section-title-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title-card {
+      text-align: center;
+      padding: 30px 44px;
+      max-width: 720px;
+      width: 100%;
+    }
+
+    .section-title-card h2 {
+      font-size: 2.1rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .section-title-card p {
+      color: var(--text-muted);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      padding: 32px;
+    }
+
+    .service-card .icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      background: var(--pill-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      font-size: 1.7rem;
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+    }
+
+    /* About Section */
+    .about {
+      padding: 60px 0;
+    }
+
+    .about-info {
+      padding: 45px;
+    }
+
+    .about-info h2 {
+      color: var(--primary-dark);
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    body.dark-mode .about-info h2 {
+      color: var(--primary-light);
+    }
+
+    .about-info h3 {
+      font-size: 2rem;
+      color: var(--dark);
+      margin: 5px 0;
+    }
+
+    .subtitle {
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 15px;
+    }
+
+    body.dark-mode .subtitle {
+      color: var(--primary-light);
+    }
+
+    .stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: var(--pill-bg);
+      border: 1px solid var(--glass-border);
+      padding: 14px 24px;
+      border-radius: 14px;
+    }
+
+    .stats strong {
+      display: block;
+      font-size: 1.6rem;
+      color: var(--primary-dark);
+    }
+
+    body.dark-mode .stats strong {
+      color: var(--primary-light);
+    }
+
+    .stats span {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Reviews Section */
+    .reviews {
+      padding: 70px 0;
+    }
+
+    .reviews-summary-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--dark);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .review-card {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .review-stars {
+      color: #f59e0b;
+      font-size: 1.05rem;
+      letter-spacing: 2px;
+    }
+
+    .review-quote {
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .review-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      border-top: 1px solid var(--divider-color);
+      padding-top: 12px;
+    }
+
+    .review-author {
+      font-weight: 700;
+      color: var(--dark);
+      font-size: 0.95rem;
+    }
+
+    .review-treatment {
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    body.dark-mode .review-treatment {
+      color: var(--primary-light);
+    }
+
+    .review-form-card {
+      max-width: 720px;
+      margin: 36px auto 0;
+      padding: 34px 38px;
+    }
+
+    .review-form-card h3 {
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    .review-form-card > p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--dark);
+      resize: vertical;
+      min-height: 92px;
+      transition: background 0.25s, border-color 0.25s, color 0.25s;
+    }
+
+    textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    textarea:focus {
+      outline: none;
+      background: var(--input-bg-focus);
+      border-color: var(--primary);
+    }
+
+    /* Appointment Form */
+    .appointment {
+      padding: 70px 0 50px;
+    }
+
+    .form-wrapper {
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 42px;
+    }
+
+    .form-wrapper h2 {
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .form-wrapper > p {
+      color: var(--text-muted);
+    }
+
+    .form-group {
+      margin-top: 18px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--input-border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--dark);
+      transition: background 0.25s, border-color 0.25s, color 0.25s;
+    }
+
+    body.dark-mode select option {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    input::placeholder {
+      color: var(--text-muted);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      background: var(--input-bg-focus);
+      border-color: var(--primary);
+    }
+
+    .full-width {
+      width: 100%;
+      margin-top: 24px;
+      font-size: 1rem;
+    }
+
+    .confirmation {
+      margin-top: 20px;
+      padding: 16px;
+      background: rgba(220, 252, 231, 0.82);
+      border: 1px solid rgba(74, 222, 128, 0.8);
+      color: #14532d;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+
+    body.dark-mode .confirmation {
+      background: rgba(20, 83, 45, 0.55);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #bbf7d0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Separate Contact Card Section */
+    .contact-section {
+      padding: 10px 0 28px;
+    }
+
+    .contact-card {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px 40px;
+      text-align: center;
+    }
+
+    .contact-card h3 {
+      color: var(--dark);
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .contact-details {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      color: var(--dark);
+      font-weight: 500;
+    }
+
+    .contact-details span {
+      color: var(--text-muted);
+    }
+
+    .social-links {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1.5px solid var(--glass-border);
+      color: var(--dark);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .social-pill:hover {
+      transform: translateY(-2px);
+      background: var(--glass-bg-hover);
+      box-shadow: 0 8px 18px rgba(13, 148, 136, 0.2);
+    }
+
+    .social-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .social-pill.whatsapp .social-icon {
+      color: #25d366;
+    }
+
+    /* Separate Floating Card Footer */
+    .footer-wrapper {
+      padding: 0 20px;
+    }
+
+    footer.footer-card {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 40px;
+      text-align: center;
+    }
+
+    footer .copyright {
+      font-weight: 600;
+      color: var(--primary-dark);
+      font-size: 0.95rem;
+    }
+
+    body.dark-mode footer .copyright {
+      color: var(--primary-light);
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 960px) {
+      .hamburger {
+        display: block;
+      }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 85px;
+        left: 0;
+        width: 100%;
+        background: var(--nav-bg);
+        backdrop-filter: blur(22px) saturate(160%);
+        -webkit-backdrop-filter: blur(22px) saturate(160%);
+        border: 1.5px solid var(--glass-border);
+        border-radius: 18px;
+        padding: 20px;
+        box-shadow: var(--glass-shadow);
+      }
+      .nav-links.active {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-container {
+        padding: 0 14px;
+        gap: 8px;
+      }
+      .logo {
+        font-size: 1.05rem;
+      }
+      .theme-toggle {
+        padding: 5px 8px;
+        gap: 4px;
+      }
+      .theme-toggle .toggle-track {
+        width: 32px;
+        height: 18px;
+      }
+      .theme-toggle .toggle-thumb {
+        width: 12px;
+        height: 12px;
+      }
+      body.dark-mode .theme-toggle .toggle-thumb {
+        transform: translate3d(14px, 0, 0);
+      }
+      .hero-content, .form-row {
+        grid-template-columns: 1fr;
+      }
+      .hero-text-card, .section-title-card, .contact-card, footer.footer-card, .review-form-card {
+        padding: 28px 24px;
+      }
+      .hero-text-card h1 {
+        font-size: 2rem;
+      }
+      .section-title-card h2 {
+        font-size: 1.75rem;
+      }
+      .theme-toggle .toggle-label {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glass Card Navigation -->
+  <div class="nav-wrapper">
+    <header class="navbar glass tilt-card" data-tilt-max="4">
+      <div class="nav-container">
+        <a href="#" class="logo">🦷 Shanti <span>Dental Clinic</span></a>
+        <div class="nav-right">
+          <nav id="nav-menu">
+            <ul class="nav-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#about">About Doctor</a></li>
+              <li><a href="#reviews">Reviews</a></li>
+              <li><a href="#contact">Contact</a></li>
+              <li><a href="#appointment" class="btn-nav">Book Appointment</a></li>
+            </ul>
+          </nav>
+          <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch light or dark theme" aria-pressed="false">
+            <span class="toggle-icon" id="themeIcon">🌙</span>
+            <span class="toggle-label" id="themeLabel">Dark</span>
+            <span class="toggle-track" aria-hidden="true">
+              <span class="toggle-thumb"></span>
+            </span>
+          </button>
+          <button type="button" class="hamburger" id="hamburger" aria-label="Toggle navigation menu">☰</button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <div class="hero-text-card glass tilt-card" data-tilt-max="5">
+        <div class="badge-pill">
+          <span class="badge-dot"></span>
+          <span>Painless &amp; Modern Dentistry</span>
+        </div>
+        <h1>Your Peaceful Path to a Healthy, Bright Smile</h1>
+        <p>At Shanti Dental Clinic, we combine advanced dental technology with a calm, compassionate approach for patients of all ages.</p>
+        <div class="hero-buttons">
+          <a href="#appointment" class="btn-primary">Schedule a Visit</a>
+          <a href="#services" class="btn-secondary">Explore Treatments</a>
+        </div>
+      </div>
+      <div class="hero-card glass tilt-card">
+        <h3>Clinic Hours</h3>
+        <ul>
+          <li><span>Mon – Sat:</span> 10:00 AM – 2:00 PM</li>
+          <li><span>Evening:</span> 5:00 PM – 8:30 PM</li>
+          <li><span>Sunday:</span> By Prior Appointment</li>
+        </ul>
+        <p class="emergency">🚨 Emergency Care: <strong>+91 98765 43210</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="services">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <div class="section-title-card glass tilt-card" data-tilt-max="6">
+          <h2>Our Dental Treatments</h2>
+          <p>Comprehensive oral care tailored to your comfort and long-term health.</p>
+        </div>
+      </div>
+      <div class="services-grid">
+        <div class="service-card glass tilt-card">
+          <div class="icon">✨</div>
+          <h3>Teeth Whitening & Cleaning</h3>
+          <p>Ultrasonic scaling and safe whitening treatments to remove stains and restore natural shine.</p>
+        </div>
+        <div class="service-card glass tilt-card">
+          <div class="icon">🛡️</div>
+          <h3>Painless Root Canal (RCT)</h3>
+          <p>Single-sitting rotary endodontics using digital X-rays for quick, discomfort-free tooth preservation.</p>
+        </div>
+        <div class="service-card glass tilt-card">
+          <div class="icon">🔩</div>
+          <h3>Dental Implants & Bridges</h3>
+          <p>Permanent, natural-looking replacements for missing teeth to restore full chewing confidence.</p>
+        </div>
+        <div class="service-card glass tilt-card">
+          <div class="icon">😁</div>
+          <h3>Braces & Clear Aligners</h3>
+          <p>Modern orthodontic solutions for children and adults to straighten teeth discreetly.</p>
+        </div>
+        <div class="service-card glass tilt-card">
+          <div class="icon">👶</div>
+          <h3>Kids Dentistry</h3>
+          <p>Gentle checkups, fluoride treatments, and cavity prevention in a friendly environment.</p>
+        </div>
+        <div class="service-card glass tilt-card">
+          <div class="icon">🦷</div>
+          <h3>Wisdom Tooth Extraction</h3>
+          <p>Safe, minimally invasive minor oral surgeries with fast recovery protocols.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Doctor Section -->
+  <section id="about" class="about">
+    <div class="container about-container">
+      <div class="about-info glass tilt-card" data-tilt-max="6">
+        <h2>Meet Our Lead Dentist</h2>
+        <h3>Dr. Ananya Sharma, BDS, MDS</h3>
+        <p class="subtitle">12+ Years of Clinical Excellence in Restorative & Cosmetic Dentistry</p>
+        <p>Founded on the principle of <em>"Shanti"</em> (peace and comfort), our clinic eliminates dental anxiety. Every instrument undergoes strict 7-step autoclave sterilization to ensure 100% patient safety.</p>
+        <div class="stats">
+          <div class="stat-pill"><strong>5,000+</strong><span>Happy Smiles</span></div>
+          <div class="stat-pill"><strong>100%</strong><span>Sterilized Equipment</span></div>
+          <div class="stat-pill"><strong>4.9 ★</strong><span>Patient Rating</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section id="reviews" class="reviews">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <div class="section-title-card glass tilt-card" data-tilt-max="6">
+          <h2>Patient Reviews</h2>
+          <p>Real experiences from families who trust Shanti Dental Clinic.</p>
+          <div class="reviews-summary-pill" id="reviewsSummary">⭐ 4.9 / 5 Average Rating</div>
+        </div>
+      </div>
+
+      <div class="reviews-grid" id="reviewsGrid">
+        <article class="review-card glass tilt-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review-quote">“I used to dread root canals, but Dr. Ananya explained every step and finished in a single comfortable sitting.”</p>
+          <div class="review-meta">
+            <span class="review-author">Priya Nair</span>
+            <span class="review-treatment">Painless Root Canal</span>
+          </div>
+        </article>
+        <article class="review-card glass tilt-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review-quote">“Spotless clinic, zero waiting time, and my teeth look noticeably brighter without any sensitivity.”</p>
+          <div class="review-meta">
+            <span class="review-author">Vikram Joshi</span>
+            <span class="review-treatment">Teeth Whitening</span>
+          </div>
+        </article>
+        <article class="review-card glass tilt-card">
+          <div class="review-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="review-quote">“So patient with my 7-year-old son. He actually looks forward to his routine checkups now.”</p>
+          <div class="review-meta">
+            <span class="review-author">Meera Kulkarni</span>
+            <span class="review-treatment">Kids Dentistry</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="review-form-card glass tilt-card" data-tilt-max="4">
+        <h3>Share Your Experience</h3>
+        <p>Visited our clinic recently? Leave a rating and review for future patients.</p>
+        <form id="reviewForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reviewerName">Your Name *</label>
+              <input type="text" id="reviewerName" placeholder="e.g., Amit Verma" required>
+            </div>
+            <div class="form-group">
+              <label for="reviewerRating">Rating *</label>
+              <select id="reviewerRating" required>
+                <option value="5">★★★★★ (5 / 5)</option>
+                <option value="4">★★★★☆ (4 / 5)</option>
+                <option value="3">★★★☆☆ (3 / 5)</option>
+                <option value="2">★★☆☆☆ (2 / 5)</option>
+                <option value="1">★☆☆☆☆ (1 / 5)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="reviewerTreatment">Treatment</label>
+            <input type="text" id="reviewerTreatment" placeholder="e.g., Dental Implants">
+          </div>
+          <div class="form-group">
+            <label for="reviewerComment">Your Review *</label>
+            <textarea id="reviewerComment" placeholder="Tell us about your visit..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary full-width">Submit Review</button>
+        </form>
+        <div id="reviewConfirmation" class="confirmation hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Appointment Booking Section -->
+  <section id="appointment" class="appointment">
+    <div class="container">
+      <div class="form-wrapper glass tilt-card" data-tilt-max="4">
+        <h2>Book Your Appointment</h2>
+        <p>Fill out the details below and our reception team will confirm your slot shortly.</p>
+        <form id="bookingForm">
+          <div class="form-group">
+            <label for="patientName">Full Name *</label>
+            <input type="text" id="patientName" placeholder="e.g., Rahul Verma" required>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="patientPhone">Phone Number *</label>
+              <input type="tel" id="patientPhone" placeholder="e.g., 9876543210" required>
+            </div>
+            <div class="form-group">
+              <label for="serviceSelect">Select Treatment *</label>
+              <select id="serviceSelect" required>
+                <option value="">-- Choose Service --</option>
+                <option value="General Checkup & Cleaning">General Checkup & Cleaning</option>
+                <option value="Toothache / Root Canal">Toothache / Root Canal</option>
+                <option value="Teeth Whitening">Teeth Whitening</option>
+                <option value="Braces / Aligners">Braces / Aligners</option>
+                <option value="Dental Implants">Dental Implants</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="apptDate">Preferred Date *</label>
+              <input type="date" id="apptDate" required>
+            </div>
+            <div class="form-group">
+              <label for="apptTime">Preferred Shift *</label>
+              <select id="apptTime" required>
+                <option value="Morning (10 AM - 2 PM)">Morning (10 AM - 2 PM)</option>
+                <option value="Evening (5 PM - 8:30 PM)">Evening (5 PM - 8:30 PM)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn-primary full-width">Confirm Appointment</button>
+        </form>
+        <div id="confirmationMessage" class="confirmation hidden"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Separate Contact Card -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <div class="contact-card glass tilt-card" data-tilt-max="5">
+        <h3>🦷 Shanti Dental Clinic — Contact</h3>
+        <p>102, Health Care Plaza, Main Market Road</p>
+        <div class="contact-details">
+          <div>Phone: <span>+91 98765 43210</span></div>
+          <div>Email: <span>care@shantidental.com</span></div>
+        </div>
+        <div class="social-links" aria-label="Social media links">
+          <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="social-pill whatsapp">
+            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M20.52 3.48A11.82 11.82 0 0 0 12.04 0C5.46 0 .1 5.36.1 11.94c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.75 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.5-8.4zm-8.48 18.32h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.86 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-pill instagram">
+            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <defs>
+                <linearGradient id="igGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#f58529"/>
+                  <stop offset="50%" stop-color="#dd2a7b"/>
+                  <stop offset="100%" stop-color="#8134af"/>
+                </linearGradient>
+              </defs>
+              <path fill="url(#igGrad)" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+            </svg>
+            <span>Instagram</span>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-pill facebook">
+            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#1877f2" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.03 1.79-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.88v2.26h3.32l-.53 3.49h-2.79V24C19.61 23.08 24 18.09 24 12.07z"/>
+            </svg>
+            <span>Facebook</span>
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-pill youtube">
+            <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#ff0000" d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.54 12 3.54 12 3.54s-7.5 0-9.38.52A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.52 9.38.52 9.38.52s7.5 0 9.38-.52a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.3V8.7l6.2 3.3-6.2 3.3z"/>
+            </svg>
+            <span>YouTube</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Separate Footer Card -->
+  <div class="footer-wrapper">
+    <footer class="footer-card glass tilt-card" data-tilt-max="5">
+      <p class="copyright">&copy; 2026 Shanti Dental Clinic. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Light / Dark Glassmorphism Theme Toggle
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const themeLabel = document.getElementById('themeLabel');
+
+      const applyTheme = (isDark) => {
+        document.body.classList.toggle('dark-mode', isDark);
+        themeToggle.setAttribute('aria-pressed', String(isDark));
+        themeIcon.textContent = isDark ? '☀️' : '🌙';
+        themeLabel.textContent = isDark ? 'Light' : 'Dark';
+      };
+
+      const savedTheme = localStorage.getItem('shantiTheme');
+      if (savedTheme === 'dark') {
+        applyTheme(true);
+      }
+
+      themeToggle.addEventListener('click', () => {
+        const nextIsDark = !document.body.classList.contains('dark-mode');
+        applyTheme(nextIsDark);
+        localStorage.setItem('shantiTheme', nextIsDark ? 'dark' : 'light');
+      });
+
+      // 2. Mobile Navigation Toggle
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.querySelector('.nav-links');
+
+      hamburger.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+      });
+
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('active');
+        });
+      });
+
+      // 3. Prevent past dates
+      const dateInput = document.getElementById('apptDate');
+      const today = new Date().toISOString().split('T')[0];
+      dateInput.setAttribute('min', today);
+
+      // 4. Appointment Form Submission
+      const bookingForm = document.getElementById('bookingForm');
+      const confirmationBox = document.getElementById('confirmationMessage');
+
+      bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('patientName').value.trim();
+        const phone = document.getElementById('patientPhone').value.trim();
+        const service = document.getElementById('serviceSelect').value;
+        const date = document.getElementById('apptDate').value;
+        const time = document.getElementById('apptTime').value;
+
+        if (!/^\d{10}$/.test(phone)) {
+          alert('Please enter a valid 10-digit mobile number.');
+          return;
+        }
+
+        confirmationBox.innerHTML = `
+          <strong>✅ Appointment Request Received!</strong><br>
+          Thank you, <strong>${name}</strong>. Your request for <strong>${service}</strong> on 
+          <strong>${date}</strong> (${time}) has been registered. We will call <strong>${phone}</strong> shortly to confirm.
+        `;
+        confirmationBox.classList.remove('hidden');
+        bookingForm.reset();
+      });
+
+      // 5. Floating 3D Tilt & Specular Glare Helper
+      const attachTilt = (card) => {
+        if (card.dataset.tiltBound === 'true') return;
+        card.dataset.tiltBound = 'true';
+
+        const glare = document.createElement('div');
+        glare.classList.add('tilt-glare');
+        card.appendChild(glare);
+
+        const maxTilt = parseFloat(card.dataset.tiltMax) || 12;
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+
+          const rotateX = ((y - centerY) / centerY) * -maxTilt;
+          const rotateY = ((x - centerX) / centerX) * maxTilt;
+
+          const glareX = (x / rect.width) * 100;
+          const glareY = (y / rect.height) * 100;
+          card.style.setProperty('--glare-x', `${glareX}%`);
+          card.style.setProperty('--glare-y', `${glareY}%`);
+
+          card.classList.add('is-tilting');
+          card.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-4px) scale3d(1.015, 1.015, 1.015)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.classList.remove('is-tilting');
+          card.style.transform = '';
+        });
+      };
+
+      document.querySelectorAll('.tilt-card').forEach(attachTilt);
+
+      // 6. Patient Reviews (Default + LocalStorage + Live Submission)
+      const reviewsGrid = document.getElementById('reviewsGrid');
+      const reviewsSummary = document.getElementById('reviewsSummary');
+      const reviewForm = document.getElementById('reviewForm');
+      const reviewConfirmation = document.getElementById('reviewConfirmation');
+
+      const defaultReviews = [
+        {
+          name: 'Priya Nair',
+          rating: 5,
+          treatment: 'Painless Root Canal',
+          comment: 'I used to dread root canals, but Dr. Ananya explained every step and finished in a single comfortable sitting.'
+        },
+        {
+          name: 'Vikram Joshi',
+          rating: 5,
+          treatment: 'Teeth Whitening',
+          comment: 'Spotless clinic, zero waiting time, and my teeth look noticeably brighter without any sensitivity.'
+        },
+        {
+          name: 'Meera Kulkarni',
+          rating: 5,
+          treatment: 'Kids Dentistry',
+          comment: 'So patient with my 7-year-old son. He actually looks forward to his routine checkups now.'
+        }
+      ];
+
+      const loadSavedReviews = () => {
+        try {
+          const saved = JSON.parse(localStorage.getItem('shantiReviews') || '[]');
+          return Array.isArray(saved) ? saved : [];
+        } catch {
+          return [];
+        }
+      };
+
+      const renderReviews = () => {
+        const saved = loadSavedReviews();
+        const allReviews = [...defaultReviews, ...saved];
+
+        reviewsGrid.innerHTML = '';
+        allReviews.forEach((rev, idx) => {
+          const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
+          const card = document.createElement('article');
+          card.className = 'review-card glass tilt-card';
+          card.style.animationDelay = `${-(idx % 6) * 0.9}s`;
+
+          const starsEl = document.createElement('div');
+          starsEl.className = 'review-stars';
+          starsEl.setAttribute('aria-label', `${rev.rating} out of 5 stars`);
+          starsEl.textContent = stars;
+
+          const quoteEl = document.createElement('p');
+          quoteEl.className = 'review-quote';
+          quoteEl.textContent = `“${rev.comment}”`;
+
+          const metaEl = document.createElement('div');
+          metaEl.className = 'review-meta';
+
+          const authorEl = document.createElement('span');
+          authorEl.className = 'review-author';
+          authorEl.textContent = rev.name;
+
+          const treatEl = document.createElement('span');
+          treatEl.className = 'review-treatment';
+          treatEl.textContent = rev.treatment || 'Dental Care';
+
+          metaEl.append(authorEl, treatEl);
+          card.append(starsEl, quoteEl, metaEl);
+          reviewsGrid.appendChild(card);
+          attachTilt(card);
+        });
+
+        const avg = (allReviews.reduce((sum, r) => sum + Number(r.rating || 5), 0) / allReviews.length).toFixed(1);
+        reviewsSummary.textContent = `⭐ ${avg} / 5 Average Rating (${allReviews.length} Reviews)`;
+      };
+
+      renderReviews();
+
+      reviewForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('reviewerName').value.trim();
+        const rating = Number(document.getElementById('reviewerRating').value);
+        const treatment = document.getElementById('reviewerTreatment').value.trim() || 'Dental Care';
+        const comment = document.getElementById('reviewerComment').value.trim();
+
+        const saved = loadSavedReviews();
+        saved.push({ name, rating, treatment, comment });
+        localStorage.setItem('shantiReviews', JSON.stringify(saved));
+
+        renderReviews();
+        reviewConfirmation.innerHTML = `<strong>✅ Thank you, ${name}!</strong> Your review has been published.`;
+        reviewConfirmation.classList.remove('hidden');
+        reviewForm.reset();
+      });
+    });
+  </script>
+</body>
+</html>
